@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { connectDB } from '@/lib/mongodb';
 import { Itinerary } from '@/lib/models';
 import { mergeItinerariesWithStore, saveStoreItinerary } from '@/lib/dataStore';
@@ -16,14 +17,13 @@ export async function GET() {
 
   try {
     const { extraItineraries } = await import('@/data/extraItineraries');
-    const existingIds = new Set(itineraries.map((i: any) => i.id || i._id));
+    const existingIds = new Set(itineraries.map((i: any) => i.id || String(i._id)));
     const unseeded = extraItineraries.filter((i: any) => !existingIds.has(i.id));
     const combined = [...itineraries, ...unseeded];
 
     const merged = mergeItinerariesWithStore(combined);
-    const filtered = merged.filter((i: any) => !i.id.startsWith('itin-'));
 
-    return NextResponse.json(filtered.length > 0 ? filtered : extraItineraries);
+    return NextResponse.json(merged.length > 0 ? merged : extraItineraries);
   } catch (err: any) {
     console.error('Error in GET /api/itineraries:', err);
     return NextResponse.json({ error: 'Failed to fetch itineraries', details: err?.message }, { status: 500 });
@@ -33,19 +33,37 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    
-    if (!body.id && body.title) {
-      body.id = body.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    }
-    if (!body.destinationId && body.destinationName) {
-      body.destinationId = 'dest-' + body.destinationName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+    if (!body || !body.title) {
+      return NextResponse.json({ error: 'Itinerary title is required' }, { status: 400 });
     }
 
-    let created = null;
+    if (!body.id) {
+      body.id = body.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+    if (!body.id) {
+      body.id = 'itin-' + Date.now();
+    }
+
+    if (!body.destinationId && body.destinationName) {
+      body.destinationId =
+        'dest-' + body.destinationName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+
+    const { _id, ...cleanForMongo } = body;
+    const mongoPayload =
+      mongoose.isValidObjectId(_id) && /^[0-9a-fA-F]{24}$/.test(String(_id))
+        ? { ...cleanForMongo, _id }
+        : cleanForMongo;
+
+    let created: any = null;
     try {
       await connectDB();
-      created = await Itinerary.create(body);
-      created = created.toObject ? created.toObject() : created;
+      created = await Itinerary.findOneAndUpdate(
+        { id: body.id },
+        { $set: mongoPayload },
+        { new: true, upsert: true, runValidators: false }
+      ).lean();
     } catch (dbErr: any) {
       console.warn('DB write failed in POST /api/itineraries, persisting to dataStore:', dbErr?.message);
     }

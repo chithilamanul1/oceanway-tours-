@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { connectDB } from '@/lib/mongodb';
 import { Destination } from '@/lib/models';
 import { mergeDestinationsWithStore, saveStoreDestination } from '@/lib/dataStore';
@@ -16,7 +17,7 @@ export async function GET() {
 
   try {
     const { destinationsSeed } = await import('@/data/destinations');
-    const existingIds = new Set(destinations.map((d: any) => d.id || d._id));
+    const existingIds = new Set(destinations.map((d: any) => d.id || String(d._id)));
     const fallback = destinationsSeed.filter((d: any) => !existingIds.has(d.id));
     const combined = [...destinations, ...fallback];
     const merged = mergeDestinationsWithStore(combined);
@@ -31,16 +32,32 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    
-    if (!body.id && body.name) {
-      body.id = 'dest-' + body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+    if (!body || !body.name) {
+      return NextResponse.json({ error: 'Destination name is required' }, { status: 400 });
     }
 
-    let created = null;
+    if (!body.id) {
+      body.id = 'dest-' + body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+    if (!body.id) {
+      body.id = 'dest-' + Date.now();
+    }
+
+    const { _id, ...cleanForMongo } = body;
+    const mongoPayload =
+      mongoose.isValidObjectId(_id) && /^[0-9a-fA-F]{24}$/.test(String(_id))
+        ? { ...cleanForMongo, _id }
+        : cleanForMongo;
+
+    let created: any = null;
     try {
       await connectDB();
-      created = await Destination.create(body);
-      created = created.toObject ? created.toObject() : created;
+      created = await Destination.findOneAndUpdate(
+        { id: body.id },
+        { $set: mongoPayload },
+        { new: true, upsert: true, runValidators: false }
+      ).lean();
     } catch (dbErr: any) {
       console.warn('DB write failed in POST /api/destinations, persisting to dataStore:', dbErr?.message);
     }

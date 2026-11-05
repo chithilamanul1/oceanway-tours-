@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
 import { connectDB } from '@/lib/mongodb';
-import { BlogPost } from '@/lib/models';
-import { getStoreBlogPost, saveStoreBlogPost, deleteStoreBlogPost } from '@/lib/dataStore';
+import { BlogPost, MediaItem } from '@/lib/models';
+import { getStoreBlogPost, saveStoreBlogPost, deleteStoreBlogPost, saveStoreMedia } from '@/lib/dataStore';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,13 +39,41 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
   try {
     const body = await request.json();
+
+    const cleanContent = Array.isArray(body.content)
+      ? body.content.map((p: any) => String(p).trim()).filter(Boolean)
+      : [String(body.content || '').trim()].filter(Boolean);
+
+    const safeContent = cleanContent.length > 0 ? cleanContent : ['Experience Sri Lanka with OceanWay Tours.'];
+
+    const wordCount = safeContent.join(' ').split(/\s+/).filter(Boolean).length;
+    const computedReadTime =
+      Number(body.readTime) > 0 ? Number(body.readTime) : Math.max(2, Math.ceil(wordCount / 180));
+
+    const safeExcerpt =
+      body.excerpt && String(body.excerpt).trim()
+        ? String(body.excerpt).trim()
+        : safeContent[0].length > 180
+        ? safeContent[0].slice(0, 177) + '...'
+        : safeContent[0];
+
+    const safeCategory = body.category && String(body.category).trim() ? String(body.category).trim() : 'Travel Guides';
+
     const cleanId = body.id || params.id;
-    const updateData = { ...body, id: cleanId };
+    const updateData: any = {
+      ...body,
+      id: cleanId,
+      content: safeContent,
+      excerpt: safeExcerpt,
+      category: safeCategory,
+      readTime: computedReadTime,
+    };
 
     const { _id, ...cleanForMongo } = updateData;
-    const mongoPayload = (mongoose.isValidObjectId(_id) && /^[0-9a-fA-F]{24}$/.test(String(_id)))
-      ? { ...cleanForMongo, _id }
-      : cleanForMongo;
+    const mongoPayload =
+      mongoose.isValidObjectId(_id) && /^[0-9a-fA-F]{24}$/.test(String(_id))
+        ? { ...cleanForMongo, _id }
+        : cleanForMongo;
 
     let dbUpdated = null;
 
@@ -53,9 +81,29 @@ export async function PUT(request: Request, { params }: { params: { id: string }
       await connectDB();
       dbUpdated = await BlogPost.findOneAndUpdate(
         getMongoQuery(params.id),
-        mongoPayload,
+        { $set: mongoPayload },
         { new: true, upsert: true, runValidators: false }
       ).lean();
+
+      if (body.image && (body.image.startsWith('data:image') || body.image.startsWith('http'))) {
+        try {
+          const mediaExists = await MediaItem.findOne({ url: body.image }).lean();
+          if (!mediaExists) {
+            await MediaItem.create({
+              url: body.image,
+              name: `${body.title || 'Blog'} Cover`,
+              tags: ['Blog', safeCategory],
+            });
+            saveStoreMedia({
+              url: body.image,
+              name: `${body.title || 'Blog'} Cover`,
+              tags: ['Blog', safeCategory],
+            });
+          }
+        } catch {
+          // ignore
+        }
+      }
     } catch (dbErr: any) {
       console.warn('DB update failed in PUT /api/blog/[id], persisting to dataStore:', dbErr?.message);
     }
