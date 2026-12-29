@@ -57,7 +57,7 @@ export default function GalleryViewer({ initialPhotos }: GalleryViewerProps) {
 
   // Derive unique categories / filter options
   const filterOptions = useMemo(() => {
-    const defaultCategories = ['All', 'Sri Lanka', 'Saudi Arabia', 'Bahrain', 'Wildlife', 'Heritage', 'Recent Uploads'];
+    const defaultCategories = ['All', 'Sri Lanka', 'Thailand', 'Nepal', 'India', 'Wildlife', 'Heritage', 'Recent Uploads'];
     return defaultCategories;
   }, []);
 

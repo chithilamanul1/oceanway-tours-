@@ -35,7 +35,9 @@ export default async function JournalPage() {
   const existingIds = new Set(dbPosts.map((p: any) => p.id || String(p._id)));
   const fallback = seedPosts.filter((p: any) => !existingIds.has(p.id));
   const combined = [...dbPosts, ...fallback];
-  const posts = mergeBlogPostsWithStore(combined);
+  const posts = mergeBlogPostsWithStore(combined).filter(
+    (p: any) => !/bahrain|saudi/i.test(`${p.id || ''} ${p.title || ''}`)
+  );
 
   return (
     <>

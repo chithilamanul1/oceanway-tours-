@@ -59,8 +59,9 @@ const QUICK_CATEGORIES = [
   'Wildlife & Safari',
   'Beaches & Coastal',
   'Food & Dining',
-  'Saudi Arabia',
-  'Bahrain',
+  'Thailand',
+  'Nepal',
+  'India',
 ];
 
 const EMPTY_POST: Omit<BlogPost, '_id' | 'id'> = {

@@ -15,7 +15,7 @@ export const reviewsSeed: Review[] = [
   {
     id: 'rev-2',
     name: 'Tariq Al-Harbi',
-    origin: 'Jeddah, Saudi Arabia',
+    origin: 'Dubai, UAE',
     trip: 'Sri Lanka Wildlife Safari',
     quote:
       'A masterclass in wildlife logistics. We saw two leopards within our first three hours in Yala Block 1, followed by a herd of over 40 wild elephants at sunset. The tented lodge hospitality was second to none.',
@@ -27,9 +27,9 @@ export const reviewsSeed: Review[] = [
     id: 'rev-3',
     name: 'Elena Rostova',
     origin: 'Zurich, Switzerland',
-    trip: 'Sri Lanka & Maldives Package',
+    trip: 'Sri Lanka & Thailand Explorer',
     quote:
-      'The transition between the misty Ceylon tea mountains and our private overwater bungalow in the Maldives was seamless. OceanWay took care of luggage, seaplanes, and special dietary requirements flawlessly.',
+      'The transition between the misty Ceylon tea mountains and the vibrant culture and beaches of Thailand was seamless. OceanWay took care of luggage, flights, and special dietary requirements flawlessly.',
     rating: 5,
     platform: 'Direct',
     avatar: '/WhatsApp%20Image%202026-09-24%20at%201.23.21%20AM.jpeg',
@@ -38,9 +38,9 @@ export const reviewsSeed: Review[] = [
     id: 'rev-4',
     name: 'James & Fiona Campbell',
     origin: 'Edinburgh, United Kingdom',
-    trip: 'Bahrain Pearl Trail',
+    trip: 'Nepal Himalayan Escape',
     quote:
-      'Fascinating deep dive into the pearling trails of Muharraq. Our guide was passionate about local architecture and introduced us to traditional sweet shops and artisans we would never have discovered alone.',
+      'Unforgettable sunrise views over the Annapurna range in Pokhara and rich cultural walks through Kathmandu. Our guide was passionate and made every moment seamless.',
     rating: 5,
     platform: 'TripAdvisor',
     avatar: '/WhatsApp%20Image%202026-09-24%20at%201.23.22%20AM.jpeg',
@@ -49,10 +49,10 @@ export const reviewsSeed: Review[] = [
     id: 'rev-5',
     name: 'Liam O’Connor',
     origin: 'Dublin, Ireland',
-    trip: 'Saudi Arabia Golden Route',
+    trip: 'India Golden Triangle',
     quote:
-      'Saudi Arabia exceeded every expectation. AlUla is truly awe-inspiring, and the local Rawis provided deep context on the Nabataean kingdom. OceanWay made visiting this emerging destination remarkably smooth and enjoyable.',
-    rating: 4,
+      'India exceeded every expectation. Seeing the Taj Mahal at sunrise and exploring Jaipur’s palaces was truly awe-inspiring. OceanWay made visiting every landmark remarkably smooth and enjoyable.',
+    rating: 5,
     platform: 'Google',
     avatar: '/WhatsApp%20Image%202026-09-24%20at%201.23.23%20AM%20(1).jpeg',
   },

@@ -21,7 +21,9 @@ export async function GET() {
     const unseeded = extraItineraries.filter((i: any) => !existingIds.has(i.id));
     const combined = [...itineraries, ...unseeded];
 
-    const merged = mergeItinerariesWithStore(combined);
+    const merged = mergeItinerariesWithStore(combined).filter(
+      (i: any) => !/bahrain|saudi/i.test(`${i.id || ''} ${i.destinationName || ''}`)
+    );
 
     return NextResponse.json(merged.length > 0 ? merged : extraItineraries);
   } catch (err: any) {

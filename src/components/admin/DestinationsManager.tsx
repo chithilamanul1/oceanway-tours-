@@ -24,7 +24,7 @@ interface Destination {
   name: string;
   tagline: string;
   region: string;
-  tag: string; // 'Sri Lanka' | 'Saudi Arabia' | 'Bahrain'
+  tag: string; // 'Sri Lanka' | 'Thailand' | 'Nepal' | 'India'
   description: string;
   image: string;
   bestSeason: string;
@@ -51,7 +51,7 @@ const EMPTY_FORM: Omit<Destination, '_id' | 'id'> = {
   seoDescription: '',
 };
 
-const COUNTRY_TAGS = ['Sri Lanka', 'Saudi Arabia', 'Bahrain'] as const;
+const COUNTRY_TAGS = ['Sri Lanka', 'Thailand', 'Nepal', 'India'] as const;
 
 const getId = (d: Destination) => d._id || d.id || '';
 

@@ -9,7 +9,7 @@ const DestinationSchema = new Schema<Destination>(
     tag: {
       type: String,
       required: true,
-      enum: ['Sri Lanka', 'Saudi Arabia', 'Bahrain'],
+      enum: ['Sri Lanka', 'Thailand', 'Nepal', 'India'],
     },
     tagline: { type: String, required: true },
     description: { type: String, required: true },

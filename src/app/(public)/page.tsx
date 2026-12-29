@@ -48,8 +48,10 @@ export default async function Home() {
   const combined = [...itineraries, ...toAdd] as any;
   const merged = mergeItinerariesWithStore(combined);
 
-  // Filter out any legacy dummy tours so ONLY the customized tours are shown
-  itineraries = merged.filter((i: any) => !i.id.startsWith('itin-'));
+  // Filter out any legacy dummy tours and removed regions (Bahrain / Saudi Arabia)
+  itineraries = merged.filter(
+    (i: any) => !i.id.startsWith('itin-') && !/bahrain|saudi/i.test(`${i.id} ${i.destinationName || ''}`)
+  );
   if (itineraries.length === 0) {
     itineraries = extra;
   }
@@ -57,7 +59,9 @@ export default async function Home() {
   if (destinations.length === 0) {
     destinations = destinationsSeed as any;
   }
-  destinations = mergeDestinationsWithStore(destinations);
+  destinations = mergeDestinationsWithStore(destinations).filter(
+    (d: any) => !/bahrain|saudi/i.test(`${d.id} ${d.tag || ''} ${d.name || ''}`)
+  );
 
   return (
     <>
@@ -72,8 +76,8 @@ export default async function Home() {
             <SectionIntro title="Welcome to OceanWay Tours" align="left">
               <p>
                 A top-rated travel agency dedicated to making your travel dreams a reality. Whether you
-                are searching for the best travel agency for a Sri Lanka getaway, a Saudi Arabia
-                heritage tour, or a Bahrain city break, our expert travel consultants are here to
+                are searching for the best travel agency for a Sri Lanka getaway, a Thailand &amp; Bangkok
+                holiday, a Nepal Himalayan escape, or an India heritage tour, our expert travel consultants are here to
                 help—from budget holiday packages to luxury private travel.
               </p>
             </SectionIntro>
@@ -128,7 +132,7 @@ export default async function Home() {
           <ScrollReveal direction="up">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <SectionIntro title="Top Destinations" align="left">
-                Explore Sri Lanka, Saudi Arabia, and Bahrain with tailor-made holidays, guided group
+                Explore Sri Lanka, Thailand, Nepal, and India with tailor-made holidays, guided group
                 tours, and incredible weekend getaways.
               </SectionIntro>
               <Link

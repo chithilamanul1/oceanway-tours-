@@ -15,11 +15,11 @@ import { MediaItem } from '@/lib/models';
 export const metadata: Metadata = {
   title: 'Photo Gallery | OceanWay Tours',
   description:
-    'Explore high-resolution travel photography across Sri Lanka, Saudi Arabia, and Bahrain. Discover wildlife safaris, ancient kingdoms, and authentic moments curated by OceanWay Tours.',
+    'Explore high-resolution travel photography across Sri Lanka, Thailand, Nepal, and India. Discover wildlife safaris, ancient kingdoms, and authentic moments curated by OceanWay Tours.',
   openGraph: {
     title: 'Photo Gallery | OceanWay Tours',
     description:
-      'Immerse yourself in stunning visual stories from Sri Lanka, Saudi Arabia, Bahrain, and the Indian Ocean.',
+      'Immerse yourself in stunning visual stories from Sri Lanka, Thailand, Nepal, India, and the Indian Ocean.',
     images: ['/tours/saman_villas.jpg'],
   },
 };
@@ -90,7 +90,9 @@ export default async function GalleryPage() {
     }
   }
 
-  const initialPhotos = Array.from(photoMap.values());
+  const initialPhotos = Array.from(photoMap.values()).filter(
+    (p) => !/bahrain|saudi|riyadh|manama|alula|jeddah/i.test(`${p.url} ${p.name} ${(p.tags || []).join(' ')}`)
+  );
 
   return (
     <div className="bg-canvas min-h-screen">

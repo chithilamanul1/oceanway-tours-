@@ -24,7 +24,9 @@ export async function GET() {
   }
 
   // Merge with any uploaded/modified items in the local dataStore
-  items = mergeMediaWithStore(items);
+  items = mergeMediaWithStore(items).filter(
+    (m: any) => !/bahrain|saudi|manama|riyadh|alula|jeddah/i.test(`${m.url || ''} ${m.name || ''} ${(m.tags || []).join(' ')}`)
+  );
 
   return NextResponse.json(items);
 }

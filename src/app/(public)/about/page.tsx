@@ -10,7 +10,7 @@ import FaqList from '@/components/ui/FaqList';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Learn about OceanWay Tours — crafting tailor-made holidays to Sri Lanka, Saudi Arabia, and Bahrain.',
+  description: 'Learn about OceanWay Tours — crafting tailor-made holidays to Sri Lanka, Thailand, Nepal, and India.',
 };
 
 export default function AboutPage() {
@@ -28,8 +28,8 @@ export default function AboutPage() {
           <SectionIntro title="Our Story" align="left">
             <p>
               OceanWay Tours was founded with a simple goal: to make world-class travel accessible,
-              safe, and entirely stress-free. We specialize in Sri Lanka, Saudi Arabia, and Bahrain
-              — three extraordinary destinations where our local knowledge runs deep.
+              safe, and entirely stress-free. We specialize in Sri Lanka, Thailand, Nepal, and India
+              — extraordinary destinations across Asia where our local knowledge runs deep.
             </p>
             <p className="mt-4">
               Today, we are proud to be recognised among the top travel agencies in Sri Lanka and a
@@ -44,7 +44,7 @@ export default function AboutPage() {
               <h3 className="mt-5 text-xl font-semibold text-ink">Our Vision</h3>
               <p className="mt-2 text-sm leading-7 text-charcoal/80">
                 To be the most trusted tour operator connecting people to breathtaking destinations
-                across Sri Lanka, Saudi Arabia, and Bahrain.
+                across Sri Lanka, Thailand, Nepal, and India.
               </p>
             </article>
             <article className="rounded-2xl bg-mint p-7">

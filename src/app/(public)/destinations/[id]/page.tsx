@@ -11,6 +11,7 @@ export function generateStaticParams() {
 }
 
 export default function DestinationDetailPage({ params }: { params: { id: string } }) {
+  if (/bahrain|saudi|riyadh|manama|jeddah|alula|medina|muharraq/i.test(params.id)) notFound();
   const destination = destinationsSeed.find((item) => item.id === params.id);
   if (!destination) notFound();
 

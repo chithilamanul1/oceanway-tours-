@@ -59,8 +59,9 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default async function ArticlePage({ params }: { params: { id: string } }) {
+  if (/bahrain|saudi/i.test(params.id)) notFound();
   const post = await findPost(params.id);
-  if (!post) notFound();
+  if (!post || /bahrain|saudi/i.test(`${post.id || ''} ${post.title || ''}`)) notFound();
 
   const date = formatDate(post.date || new Date().toISOString());
   const paragraphs = Array.isArray(post.content)

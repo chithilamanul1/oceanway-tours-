@@ -2,21 +2,6 @@ import { BlogPost } from '@/types/content';
 
 export const blogPostsSeed: BlogPost[] = [
   {
-    "id": "bahrain-grand-prix-2027-be-part-of-the-action",
-    "title": "BAHRAIN GRAND PRIX 2027 - BE PART OF THE ACTION!",
-    "excerpt": "Get ready for the speed, excitement and unforgettable atmosphere of the Bahrain Grand Prix 2027!  Experience Bahrain with Oceanway Tours and make your Formula 1 journey even more memorable. From comfortable accommodation to private transfers and tailor-made tours, we can help you plan your Bahrain experience. 🏁 Bahrain Grand Prix 2027📅 1214 March 2027📍...",
-    "content": [
-      "Get ready for the speed, excitement and unforgettable atmosphere of the Bahrain Grand Prix 2027! \n\n\n\nExperience Bahrain with Oceanway Tours and make your Formula 1 journey even more memorable. From comfortable accommodation to private transfers and tailor-made tours, we can help you plan your Bahrain experience.\n\n\n\n🏁 Bahrain Grand Prix 2027📅 1214 March 2027📍 Bahrain\n\n\n\n Our travel services include:🎟 Grandstand & Hospitality arrangements🏨 Premium Hotel Accommodation🚘 Airport Transfers & Private Tours🗺 Tailor-Made Itineraries🤝 Professional Travel Support\n\n\n\n📩 Contact Oceanway Tours for enquiries & travel arrangements\n\n\n\n🌐 www.oceanwaytours.com📧 oceanwaytoursadmin@gmail.com📧 hello@oceanwaytours.com📱 WhatsApp: +94 76 363 4022 / +966 53 781 3155 Hotline: +966 53 781 3155\n\n\n\nYour Next Journey Starts with Oceanway Tours! 🌍"
-    ],
-    "author": "OceanWay Tours",
-    "date": "September 23, 2026",
-    "category": "Travel Guides",
-    "image": "https://oceanwaytours.com/wp-content/uploads/2026/09/logo.png",
-    "readTime": 2,
-    "seoTitle": "BAHRAIN GRAND PRIX 2027 - BE PART OF THE ACTION! | OceanWay ",
-    "seoDescription": "Get ready for the speed, excitement and unforgettable atmosphere of the Bahrain Grand Prix 2027!  Experience Bahrain with Oceanway Tours and make your"
-  },
-  {
     "id": "the-best-time-to-visit-sri-lanka-weather-monsoons-and-season-guide",
     "title": "The Best Time to Visit Sri Lanka: Weather, Monsoons, and Season Guide",
     "excerpt": "One of the greatest advantages of vacationing in Sri Lanka is that it is a year-round destination. Because the island experiences two distinct monsoon seasons affecting opposite sides of the map at different times, brilliant sunshine and warm ocean breezes can always be found somewhere across the country. Navigating the Island's Dual Monsoon Patterns Tailoring...",

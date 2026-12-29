@@ -72,9 +72,10 @@ export default function SiteFooter() {
           <div>
             <h4 className="text-white font-semibold mb-6">Holidays</h4>
             <ul className="space-y-4">
-              <li><Link href="/destinations/sri-lanka" className="text-mist/80 hover:text-white transition-colors">Sri Lanka Tours</Link></li>
-              <li><Link href="/destinations/saudi-arabia" className="text-mist/80 hover:text-white transition-colors">Saudi Arabia Tours</Link></li>
-              <li><Link href="/destinations/bahrain" className="text-mist/80 hover:text-white transition-colors">Bahrain Tours</Link></li>
+              <li><Link href="/destinations" className="text-mist/80 hover:text-white transition-colors">Sri Lanka Tours</Link></li>
+              <li><Link href="/destinations/dest-bangkok" className="text-mist/80 hover:text-white transition-colors">Thailand &amp; Bangkok Tours</Link></li>
+              <li><Link href="/destinations/dest-kathmandu" className="text-mist/80 hover:text-white transition-colors">Nepal Tours</Link></li>
+              <li><Link href="/destinations/dest-agra-jaipur" className="text-mist/80 hover:text-white transition-colors">India Tours</Link></li>
             </ul>
           </div>
 

@@ -6,7 +6,7 @@ import { Users, Plus, Minus, ArrowRight, ShieldCheck, Sparkles, MessageCircle, I
 import { contactInfo } from '@/data/siteContent';
 
 interface PriceCalculatorProps {
-  basePrice: number;
+  basePrice?: number;
   itineraryId: string;
   itineraryTitle: string;
   destinationName?: string;
@@ -22,8 +22,9 @@ export default function PriceCalculator({
 }: PriceCalculatorProps) {
   const [travelers, setTravelers] = useState<number>(2);
 
-  const price = Number(basePrice) || 850;
-  const totalPrice = price * travelers;
+  const numericPrice = Number(basePrice) || 0;
+  const hasPrice = numericPrice > 0;
+  const totalPrice = numericPrice * travelers;
 
   const handleDecrement = () => {
     if (travelers > 1) {
@@ -56,12 +57,16 @@ export default function PriceCalculator({
 
   // WhatsApp prefilled message
   const whatsappMsg = encodeURIComponent(
-    `Hello OceanWay Tours! I would like to inquire about the "${itineraryTitle}" tour package for ${travelers} ${travelers === 1 ? 'person' : 'people'}. The estimated calculation is $${totalPrice.toLocaleString()} ($${price}/person). Could you please share the detailed quotation and availability?`
+    hasPrice
+      ? `Hello OceanWay Tours! I would like to inquire about the "${itineraryTitle}" tour package for ${travelers} ${travelers === 1 ? 'person' : 'people'}. The estimated calculation is $${totalPrice.toLocaleString()} ($${numericPrice}/person). Could you please share the detailed quotation and availability?`
+      : `Hello OceanWay Tours! I would like to request a custom quote for the "${itineraryTitle}" tour package (${duration} days) for ${travelers} ${travelers === 1 ? 'person' : 'people'}. Could you please share pricing and availability?`
   );
   const whatsappUrl = `https://wa.me/${contactInfo.whatsapp}?text=${whatsappMsg}`;
 
   // Contact quote link with query params
-  const quoteUrl = `/contact?itinerary=${encodeURIComponent(itineraryId)}&title=${encodeURIComponent(itineraryTitle)}&travellers=${travelers}&destination=${encodeURIComponent(destinationName)}&total=${totalPrice}`;
+  const quoteUrl = hasPrice
+    ? `/contact?itinerary=${encodeURIComponent(itineraryId)}&title=${encodeURIComponent(itineraryTitle)}&travellers=${travelers}&destination=${encodeURIComponent(destinationName)}&total=${totalPrice}`
+    : `/contact?itinerary=${encodeURIComponent(itineraryId)}&title=${encodeURIComponent(itineraryTitle)}&travellers=${travelers}&destination=${encodeURIComponent(destinationName)}`;
 
   return (
     <div className="rounded-2xl border border-line bg-gradient-to-b from-white to-sand/40 p-6 sm:p-7 shadow-sm">
@@ -69,17 +74,24 @@ export default function PriceCalculator({
       <div className="flex items-center justify-between pb-4 border-b border-line">
         <div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-brand">
-            Interactive Price Calculator
+            {hasPrice ? 'Interactive Price Calculator' : 'Tailor-Made Quotation'}
           </span>
           <h3 className="text-lg font-bold text-forest font-display">
-            Calculate Tour Cost
+            {hasPrice ? 'Calculate Tour Cost' : 'Request Custom Quote'}
           </h3>
         </div>
-        <div className="text-right">
-          <span className="text-[10px] text-forest/60 uppercase tracking-wider block font-medium">Per Person Rate</span>
-          <span className="text-lg font-extrabold text-forest">${price}</span>
-          <span className="text-xs text-forest/60"> / person</span>
-        </div>
+        {hasPrice ? (
+          <div className="text-right">
+            <span className="text-[10px] text-forest/60 uppercase tracking-wider block font-medium">Per Person Rate</span>
+            <span className="text-lg font-extrabold text-forest">${numericPrice}</span>
+            <span className="text-xs text-forest/60"> / person</span>
+          </div>
+        ) : (
+          <div className="text-right">
+            <span className="text-[10px] text-forest/60 uppercase tracking-wider block font-medium">Pricing</span>
+            <span className="text-sm font-bold text-brand">On Request</span>
+          </div>
+        )}
       </div>
 
       {/* People Count Selector */}
@@ -150,33 +162,48 @@ export default function PriceCalculator({
         </div>
       </div>
 
-      {/* Dynamic Price Calculation Box */}
-      <div className="mt-6 rounded-2xl bg-gradient-to-br from-forest to-[#0d2a4a] text-white p-5 shadow-md relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-brand/20 rounded-full blur-2xl pointer-events-none" />
+      {/* Dynamic Price Box or Custom Quote Box */}
+      {hasPrice ? (
+        <div className="mt-6 rounded-2xl bg-gradient-to-br from-forest to-[#0d2a4a] text-white p-5 shadow-md relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-brand/20 rounded-full blur-2xl pointer-events-none" />
 
-        <div className="flex items-center justify-between text-xs text-white/70 mb-1">
-          <span>Calculation:</span>
-          <span>{travelers} {travelers === 1 ? 'person' : 'people'} × ${price}</span>
-        </div>
+          <div className="flex items-center justify-between text-xs text-white/70 mb-1">
+            <span>Calculation:</span>
+            <span>{travelers} {travelers === 1 ? 'person' : 'people'} × ${numericPrice}</span>
+          </div>
 
-        <div className="flex items-baseline justify-between gap-2 border-b border-white/10 pb-3 mb-3">
-          <div>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
-              Total Package Estimate
-            </span>
-            <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-              ${totalPrice.toLocaleString()}
+          <div className="flex items-baseline justify-between gap-2 border-b border-white/10 pb-3 mb-3">
+            <div>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
+                Total Package Estimate
+              </span>
+              <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                ${totalPrice.toLocaleString()}
+              </span>
+            </div>
+            <span className="text-xs text-white/80 font-medium bg-white/10 px-2.5 py-1 rounded-full shrink-0">
+              USD Total
             </span>
           </div>
-          <span className="text-xs text-white/80 font-medium bg-white/10 px-2.5 py-1 rounded-full shrink-0">
-            USD Total
-          </span>
-        </div>
 
-        <p className="text-[11px] leading-relaxed text-white/80">
-          Estimated price for <strong>{travelers} {travelers === 1 ? 'traveler' : 'travelers'}</strong> covering the full <strong>{duration}-day</strong> private tour.
-        </p>
-      </div>
+          <p className="text-[11px] leading-relaxed text-white/80">
+            Estimated price for <strong>{travelers} {travelers === 1 ? 'traveler' : 'travelers'}</strong> covering the full <strong>{duration}-day</strong> private tour.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-6 rounded-2xl bg-gradient-to-br from-forest to-[#0d2a4a] text-white p-5 shadow-md relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-brand/20 rounded-full blur-2xl pointer-events-none" />
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block mb-1">
+            Personalized Pricing
+          </span>
+          <p className="text-lg font-bold leading-snug mb-2">
+            Tailored quote for {travelers} {travelers === 1 ? 'traveler' : 'travelers'}
+          </p>
+          <p className="text-xs leading-relaxed text-white/80">
+            Every {duration}-day journey is priced around your travel dates, hotel preference, and group size. Contact us for a free, no-obligation quotation.
+          </p>
+        </div>
+      )}
 
       {/* Package Perks */}
       <div className="mt-5 space-y-2 text-xs text-forest/80">
@@ -216,7 +243,9 @@ export default function PriceCalculator({
       </div>
 
       <p className="mt-3 text-center text-[10px] text-charcoal/60">
-        Prices adjust based on season and luxury hotel preferences. Final quote is 100% free with no obligation.
+        {hasPrice
+          ? 'Prices adjust based on season and luxury hotel preferences. Final quote is 100% free with no obligation.'
+          : 'Final quotation is 100% free with no obligation. Our travel experts respond within 24 hours.'}
       </p>
     </div>
   );

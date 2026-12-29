@@ -54,6 +54,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default async function ItineraryDetailPage({ params }: { params: { id: string } }) {
+  if (/bahrain|saudi/i.test(params.id)) notFound();
+
   const { getStoreItinerary } = await import('@/lib/dataStore');
   let itinerary: any = getStoreItinerary(params.id);
 
@@ -71,7 +73,9 @@ export default async function ItineraryDetailPage({ params }: { params: { id: st
     itinerary = extraItineraries.find((i: any) => i.id === params.id) as any;
   }
 
-  if (!itinerary) notFound();
+  if (!itinerary || /bahrain|saudi/i.test(itinerary.destinationName || '')) notFound();
+
+  const hasPrice = Number(itinerary.price) > 0;
 
   return (
     <>
@@ -131,8 +135,16 @@ export default async function ItineraryDetailPage({ params }: { params: { id: st
               <div className="flex items-center gap-3">
                 <Tag className="text-terracotta" size={24} />
                 <div>
-                  <p className="text-xs font-medium text-canvas/60">Starting Price</p>
-                  <p className="font-semibold">${itinerary.price} <span className="text-xs font-normal text-canvas/70">/ person</span></p>
+                  <p className="text-xs font-medium text-canvas/60">Pricing</p>
+                  <p className="font-semibold">
+                    {hasPrice ? (
+                      <>
+                        ${itinerary.price} <span className="text-xs font-normal text-canvas/70">/ person</span>
+                      </>
+                    ) : (
+                      'Custom Quote'
+                    )}
+                  </p>
                 </div>
               </div>
             </div>

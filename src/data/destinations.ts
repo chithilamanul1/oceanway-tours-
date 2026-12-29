@@ -91,73 +91,53 @@ export const destinationsSeed: Destination[] = [
     bestSeason: 'May to October',
   },
 
-  // ── Saudi Arabia ──
+  // ── Thailand ──
   {
-    id: 'dest-riyadh',
-    name: 'Riyadh',
-    region: 'Najd',
-    tag: 'Saudi Arabia',
-    tagline: 'Dynamic desert metropolis bridging ancient heritage with hyper-futuristic horizons',
+    id: 'dest-bangkok',
+    name: 'Bangkok',
+    region: 'Central Thailand',
+    tag: 'Thailand',
+    tagline: 'Golden river temples, vibrant night markets, and world-renowned Thai hospitality',
     description:
-      'The Kingdom’s capital juxtaposes mud-brick fortresses like Al Masmak and the UNESCO-listed Diriyah with soaring architectural marvels, world-class dining, and thriving cultural districts.',
-    image: '/WhatsApp%20Image%202026-09-24%20at%201.23.15%20AM%20(2).jpeg',
-    bestSeason: 'November to March',
+      'Thailand’s dazzling capital blends iconic riverside landmarks like Wat Arun and the Grand Palace with rooftop dining, bustling floating markets, and unforgettable street food experiences.',
+    image: '/destinations/bangkok.jpg',
+    bestSeason: 'November to February',
   },
   {
-    id: 'dest-jeddah',
-    name: 'Jeddah',
-    region: 'Hejaz',
-    tag: 'Saudi Arabia',
-    tagline: 'Historic Red Sea port renowned for coral architecture and breezy coastal corniche',
+    id: 'dest-phuket',
+    name: 'Phuket & Islands',
+    region: 'Southern Thailand',
+    tag: 'Thailand',
+    tagline: 'Emerald limestone cliffs, turquoise lagoons, and sun-kissed Andaman escapes',
     description:
-      'Gateway to the holy sanctuaries, Jeddah is celebrated for the labyrinthine alleys of Al-Balad with its delicate wooden Roshan balconies, sculpture-filled seafront promenades, and world-class diving.',
-    image: '/WhatsApp%20Image%202026-09-24%20at%201.23.15%20AM%20(3).jpeg',
-    bestSeason: 'October to April',
-  },
-  {
-    id: 'dest-alula',
-    name: 'AlUla',
-    region: 'Medina Province',
-    tag: 'Saudi Arabia',
-    tagline: 'Open-air living museum carved into surreal sandstone canyons and Nabataean tombs',
-    description:
-      'An ancient crossroads of civilizations, AlUla showcases monumental Nabataean tombs at Hegra, mirrored concert halls, lush dates oases, and striking natural rock formations under dark starry skies.',
-    image: '/WhatsApp%20Image%202026-09-24%20at%201.23.15%20AM%20(4).jpeg',
-    bestSeason: 'October to April',
-  },
-  {
-    id: 'dest-medina',
-    name: 'Medina',
-    region: 'Medina Province',
-    tag: 'Saudi Arabia',
-    tagline: 'Sacred sanctuary of radiant peace, majestic courtyards, and deep spiritual legacy',
-    description:
-      'One of Islam’s most revered cities, Medina welcomes cultural and heritage travelers to admire its serene desert architecture, historic battle sites, date palm groves, and rich Islamic heritage museums.',
-    image: '/WhatsApp%20Image%202026-09-24%20at%201.23.15%20AM.jpeg',
-    bestSeason: 'November to March',
+      'Gateway to the legendary Phi Phi Islands and Andaman Sea, southern Thailand delights travelers with crystal-clear bays, luxury beachfront resorts, island-hopping cruises, and vibrant coastal sunsets.',
+    image: '/destinations/phuket.jpg',
+    bestSeason: 'November to April',
   },
 
-  // ── Bahrain ──
+  // ── Nepal ──
   {
-    id: 'dest-manama',
-    name: 'Manama',
-    region: 'Capital Governorate',
-    tag: 'Bahrain',
-    tagline: 'Cosmopolitan Gulf capital blending historic souqs with gleaming waterfront towers',
+    id: 'dest-kathmandu',
+    name: 'Kathmandu & Pokhara',
+    region: 'Himalayan Valleys',
+    tag: 'Nepal',
+    tagline: 'Snow-capped Annapurna peaks, sacred valley stupas, and tranquil lakeside retreats',
     description:
-      'Manama is a vibrant island capital where traditional spices and gold stalls in Bab Al Bahrain sit alongside contemporary art galleries, Michelin-starred cuisine, and modern waterfront marinas.',
-    image: '/WhatsApp%20Image%202026-09-24%20at%201.23.16%20AM%20(1).jpeg',
-    bestSeason: 'November to April',
+      'Experience the spiritual heartbeat of Kathmandu’s UNESCO Durbar Squares before unwinding beside the mirror-calm waters of Phewa Lake in Pokhara under the towering Annapurna Himalayas.',
+    image: '/destinations/nepal.jpg',
+    bestSeason: 'October to April',
   },
+
+  // ── India ──
   {
-    id: 'dest-muharraq',
-    name: 'Muharraq',
-    region: 'Muharraq Governorate',
-    tag: 'Bahrain',
-    tagline: 'Heart of Bahrain’s pearling legacy with storied alleyways and restored merchant estates',
+    id: 'dest-agra-jaipur',
+    name: 'Agra & Jaipur',
+    region: 'Golden Triangle',
+    tag: 'India',
+    tagline: 'Timeless Mughal masterpieces, royal pink palaces, and rich cultural heritage',
     description:
-      'The former capital preserves Bahrain’s UNESCO Pearling Path, adorned with intricately restored coral stone houses, wind towers, artisan workshops, and authentic traditional halwa confectioneries.',
-    image: '/WhatsApp%20Image%202026-09-24%20at%201.23.16%20AM%20(2).jpeg',
-    bestSeason: 'November to April',
+      'Journey through India’s celebrated Golden Triangle from the awe-inspiring white marble Taj Mahal in Agra to Jaipur’s hilltop forts, vibrant bazaars, and regal Rajasthani hospitality.',
+    image: '/destinations/india.jpg',
+    bestSeason: 'October to March',
   },
 ];

@@ -1,6 +1,6 @@
 /* ── Region & Destination Tags ── */
-export type DestinationTag = 'Sri Lanka' | 'Saudi Arabia' | 'Bahrain';
-export const destinationTags: DestinationTag[] = ['Sri Lanka', 'Saudi Arabia', 'Bahrain'];
+export type DestinationTag = 'Sri Lanka' | 'Thailand' | 'Nepal' | 'India';
+export const destinationTags: DestinationTag[] = ['Sri Lanka', 'Thailand', 'Nepal', 'India'];
 
 /* ── Tour Tiers ── */
 export type TourTier = 'Tailor-Made' | 'Small Group' | 'Fixed Getaway';
@@ -47,7 +47,7 @@ export interface Itinerary {
   duration: number;
   groupSize: string;
   difficulty: Difficulty;
-  price: number;
+  price?: number;
   season: string;
   image: string;
   summary: string;

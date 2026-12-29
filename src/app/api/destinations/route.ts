@@ -20,7 +20,9 @@ export async function GET() {
     const existingIds = new Set(destinations.map((d: any) => d.id || String(d._id)));
     const fallback = destinationsSeed.filter((d: any) => !existingIds.has(d.id));
     const combined = [...destinations, ...fallback];
-    const merged = mergeDestinationsWithStore(combined);
+    const merged = mergeDestinationsWithStore(combined).filter(
+      (d: any) => !/bahrain|saudi/i.test(`${d.id || ''} ${d.tag || ''} ${d.name || ''}`)
+    );
 
     return NextResponse.json(merged);
   } catch (e) {

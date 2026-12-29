@@ -16,11 +16,11 @@ const greatVibes = Great_Vibes({
 
 export const metadata: Metadata = {
   title: {
-    default: 'OceanWay Tours — Tailor-Made Holidays | Sri Lanka · Saudi Arabia · Bahrain',
+    default: 'OceanWay Tours — Tailor-Made Holidays | Sri Lanka · Thailand · Nepal · India',
     template: '%s | OceanWay Tours',
   },
   description:
-    'Your trusted travel partner for tailor-made holidays, small group tours, and fixed holiday getaways across Sri Lanka, Saudi Arabia, and Bahrain. Expert local guides, 24/7 support.',
+    'Your trusted travel partner for tailor-made holidays, small group tours, and fixed holiday getaways across Sri Lanka, Thailand, Nepal, and India. Expert local guides, 24/7 support.',
   icons: {
     icon: '/favicon.jpg',
     apple: '/favicon.jpg',

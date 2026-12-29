@@ -6,7 +6,7 @@ import { Itinerary as ItineraryModel, Destination as DestinationModel } from '@/
 
 export const metadata: Metadata = {
   title: 'Holidays & Tours | OceanWay Tours',
-  description: 'Explore our best-selling trip packages — Tailor-Made Tours, Small Group Adventures, and Fixed Holiday Getaways across Sri Lanka, Saudi Arabia, and Bahrain.',
+  description: 'Explore our best-selling trip packages — Tailor-Made Tours, Small Group Adventures, and Fixed Holiday Getaways across Sri Lanka, Thailand, Nepal, and India.',
 };
 
 export const dynamic = 'force-dynamic';
@@ -42,11 +42,17 @@ export default async function ItinerariesPage() {
   const combined = [...itineraries, ...toAdd] as any;
   const merged = mergeItinerariesWithStore(combined);
 
-  // Ensure ONLY the customized packages are shown
-  itineraries = merged.filter((i: any) => !i.id.startsWith('itin-'));
+  // Ensure ONLY the customized packages for active destinations are shown
+  itineraries = merged.filter(
+    (i: any) => !i.id.startsWith('itin-') && !/bahrain|saudi/i.test(`${i.id} ${i.destinationName || ''}`)
+  );
   if (itineraries.length === 0) {
     itineraries = extra;
   }
+
+  destinations = destinations.filter(
+    (d: any) => !/bahrain|saudi/i.test(`${d.id} ${d.tag || ''} ${d.name || ''}`)
+  );
 
   return (
     <>

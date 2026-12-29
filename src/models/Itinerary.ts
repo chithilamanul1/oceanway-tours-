@@ -31,7 +31,7 @@ const ItinerarySchema = new Schema<Itinerary>(
       required: true,
       enum: ['Easy', 'Moderate', 'Challenging'],
     },
-    price: { type: Number, required: true },
+    price: { type: Number, required: false, default: 0 },
     season: { type: String, required: true },
     image: { type: String, required: true },
     summary: { type: String, required: true },

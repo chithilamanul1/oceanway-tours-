@@ -171,7 +171,7 @@ export const services: ServiceItem[] = [
     title: 'Corporate & MICE Management',
     category: 'Executive Travel',
     description:
-      'Full-spectrum ground coordination, premium fleet transport, conference logistics, and executive team retreats across the Middle East & Sri Lanka.',
+      'Full-spectrum ground coordination, premium fleet transport, conference logistics, and executive team retreats across Sri Lanka, Thailand, Nepal, and India.',
     image: '/WhatsApp%20Image%202026-09-24%20at%201.23.26%20AM%20(1).jpeg',
   },
 ];
@@ -199,8 +199,8 @@ export const testimonials: TestimonialItem[] = [
   },
   {
     id: 't-2',
-    name: 'Sultan Al-Otaibi',
-    origin: 'Riyadh, Saudi Arabia',
+    name: 'Nadia & Omar Hassan',
+    origin: 'Dubai, UAE',
     trip: 'Family Wildlife & Galle Fort Discovery',
     quote:
       'Our chauffeur-guide Dinesh was outstanding with our three children. Seeing wild leopards in Yala and exploring Galle Fort without any tourist rush made this an unforgettable family vacation.',
@@ -211,9 +211,9 @@ export const testimonials: TestimonialItem[] = [
     id: 't-3',
     name: 'Camilla Dupont',
     origin: 'Paris, France',
-    trip: 'AlUla Desert Discovery',
+    trip: 'Cultural Triangle & Hill Country Tour',
     quote:
-      'The Hegra private tour at golden hour took my breath away. OceanWay’s local team in Saudi Arabia handled all permits seamlessly. Truly a five-star bespoke journey.',
+      'Watching the sunrise over Sigiriya Rock Fortress took my breath away. OceanWay’s local team in Sri Lanka handled every transfer and stay seamlessly. Truly a five-star bespoke journey.',
     rating: 5,
     avatar: '/WhatsApp%20Image%202026-09-24%20at%201.23.28%20AM%20(1).jpeg',
   },
@@ -264,7 +264,7 @@ export const faqs: FaqItem[] = [
   {
     question: 'Can all itineraries be customized to our preferences?',
     answer:
-      'Yes, 100%! All our itineraries serve as inspiration. You can add extra nights, substitute hotels, modify day activities, or combine multiple countries (e.g. Sri Lanka with Maldives or Saudi Arabia with Bahrain).',
+      'Yes, 100%! All our itineraries serve as inspiration. You can add extra nights, substitute hotels, modify day activities, or combine multiple countries (e.g. Sri Lanka with Thailand, Nepal, or India).',
     category: 'General',
   },
   {
@@ -274,9 +274,9 @@ export const faqs: FaqItem[] = [
     category: 'On the Tour',
   },
   {
-    question: 'What are the visa requirements for Sri Lanka, Saudi Arabia, and Bahrain?',
+    question: 'What are the visa requirements for Sri Lanka, Thailand, Nepal, and India?',
     answer:
-      'Sri Lanka offers a quick online ETA (Electronic Travel Authorization) for most nationalities. Saudi Arabia provides e-Visas and visa-on-arrival to citizens of over 60 countries. Bahrain provides an easy online e-Visa. Our travel team provides complete visa guidance upon confirmation.',
+      'Sri Lanka offers a quick online ETA (Electronic Travel Authorization) for most nationalities. Thailand offers visa-free or visa-on-arrival access for many passports. Nepal provides easy visa-on-arrival at Kathmandu airport, and India offers an online e-Visa for most travelers. Our travel team provides complete visa guidance upon confirmation.',
     category: 'Safety & Visas',
   },
   {

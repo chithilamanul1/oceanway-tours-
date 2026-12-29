@@ -607,11 +607,17 @@ export default function ItinerariesManager() {
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <div className="flex items-center gap-1 text-sm font-semibold text-forest">
-                          <DollarSign size={13} className="text-brand" />
-                          {it.price.toLocaleString()}
-                        </div>
-                        <span className="text-[10px] text-charcoal/50 block">per person</span>
+                        {it.price && it.price > 0 ? (
+                          <>
+                            <div className="flex items-center gap-1 text-sm font-semibold text-forest">
+                              <DollarSign size={13} className="text-brand" />
+                              {it.price.toLocaleString()}
+                            </div>
+                            <span className="text-[10px] text-charcoal/50 block">per person</span>
+                          </>
+                        ) : (
+                          <span className="text-xs font-semibold text-charcoal/60">On Request</span>
+                        )}
                       </td>
                       <td className="px-4 py-3 text-right">
                         <div className="flex items-center justify-end gap-1">
