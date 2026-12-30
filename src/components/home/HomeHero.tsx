@@ -34,9 +34,19 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <section className="relative min-h-[92vh] md:min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-black">
-      {/* Background Image Slideshow with Dark Gradient Overlay */}
+    <section className="relative min-h-[92vh] md:min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-[#0c1f38]">
+      {/* Background Image Slideshow with Bright, Vivid Scenery Treatment */}
       <div className="absolute inset-0 z-0 overflow-hidden">
+        {/* Instant static fallback image of slide 0 to prevent black flash on slow mobile networks */}
+        <img
+          src={HERO_IMAGES[0].src}
+          alt={HERO_IMAGES[0].alt}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{ filter: 'brightness(1.08) contrast(1.06) saturate(1.12)' }}
+          loading="eager"
+          decoding="async"
+        />
+
         <AnimatePresence mode="sync">
           {HERO_IMAGES.map((img, index) =>
             index === activeIndex ? (
@@ -44,7 +54,7 @@ export default function HomeHero() {
                 key={img.src}
                 src={img.src}
                 alt={img.alt}
-                initial={{ opacity: 0, scale: 1.08 }}
+                initial={{ opacity: 0, scale: 1.05 }}
                 animate={{ opacity: 1, scale: 1.0 }}
                 exit={{ opacity: 0 }}
                 transition={{
@@ -52,14 +62,18 @@ export default function HomeHero() {
                   scale: { duration: SLIDE_DURATION_MS / 1000 + 1.2, ease: 'easeOut' },
                 }}
                 className="absolute inset-0 w-full h-full object-cover object-center"
+                style={{ filter: 'brightness(1.08) contrast(1.06) saturate(1.12)' }}
                 loading="eager"
                 decoding="async"
               />
             ) : null
           )}
         </AnimatePresence>
-        {/* Subtle dark gradient overlay so text stays crisp while images remain vivid */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75 z-10" />
+
+        {/* Light, refined gradient overlay: transparent in the center so tropical scenery is bright & vivid, gentle darkening at top and bottom for text clarity */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-black/45 z-10 pointer-events-none" />
+        {/* Subtle radial vignette to focus attention while preserving scenery brightness */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.3)_100%)] z-10 pointer-events-none" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-20 flex flex-col items-center justify-center text-center max-w-4xl py-6 sm:py-8 w-full max-w-full">
@@ -81,14 +95,14 @@ export default function HomeHero() {
 
           {/* Main Title */}
           <h1
-            className="font-viney text-white font-normal mb-6 text-[52px] sm:text-[85px] md:text-[115px] lg:text-[135px] leading-[0.9] tracking-normal drop-shadow-2xl max-w-full"
+            className="font-viney text-white font-normal mb-6 text-[52px] sm:text-[85px] md:text-[115px] lg:text-[135px] leading-[0.9] tracking-normal drop-shadow-[0_4px_28px_rgba(0,0,0,0.85)] max-w-full"
             style={{ letterSpacing: '0' }}
           >
             Travel Beyond<br />the Ordinary
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg md:text-xl text-white/95 mb-10 max-w-2xl leading-relaxed font-light drop-shadow-md">
+          <p className="text-base sm:text-lg md:text-xl text-white/95 mb-10 max-w-2xl leading-relaxed font-light drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
             Explore extraordinary places across Sri Lanka, Thailand, Nepal, and India with tailor-made experiences designed around your travel style. Every journey is thoughtfully crafted to perfection.
           </p>
 

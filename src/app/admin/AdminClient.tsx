@@ -1,16 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { LayoutDashboard, Map, FileText, Image, Mail, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Map, FileText, Image, Mail, LogOut, Menu, X, Receipt } from 'lucide-react';
 import ItinerariesManager from '@/components/admin/ItinerariesManager';
 import EnquiriesViewer from '@/components/admin/EnquiriesViewer';
 import DestinationsManager from '@/components/admin/DestinationsManager';
 import BlogManager from '@/components/admin/BlogManager';
 import MediaLibrary from '@/components/admin/MediaLibrary';
+import InvoiceGenerator from '@/components/admin/InvoiceGenerator';
 
 const logoUrl = '/logo.png';
 
-type Tab = 'dashboard' | 'destinations' | 'itineraries' | 'blog' | 'media' | 'enquiries';
+type Tab = 'dashboard' | 'destinations' | 'itineraries' | 'blog' | 'media' | 'enquiries' | 'invoices';
 
 interface AdminClientProps {
   initialStats: {
@@ -28,6 +29,7 @@ const NAV_ITEMS: { id: Tab; label: string; icon: React.ReactNode; description: s
   { id: 'blog', label: 'Journal / Blog', icon: <FileText size={18} />, description: 'Publish articles' },
   { id: 'media', label: 'Media Library', icon: <Image size={18} />, description: 'Images & gallery' },
   { id: 'enquiries', label: 'CRM / Enquiries', icon: <Mail size={18} />, description: 'Sales pipeline' },
+  { id: 'invoices', label: 'Invoices & Receipts', icon: <Receipt size={18} />, description: 'Guest invoice & wire format' },
 ];
 
 export function AdminClient({ initialStats }: AdminClientProps) {
@@ -140,6 +142,7 @@ export function AdminClient({ initialStats }: AdminClientProps) {
                   <h3 className="font-semibold text-forest mb-3">Quick Actions</h3>
                   <div className="space-y-2">
                     {[
+                      { label: '+ Create Guest Invoice', tab: 'invoices' as Tab },
                       { label: '+ Add New Tour Package', tab: 'itineraries' as Tab },
                       { label: '+ Add New Destination', tab: 'destinations' as Tab },
                       { label: '+ Write Blog Post', tab: 'blog' as Tab },
@@ -175,6 +178,7 @@ export function AdminClient({ initialStats }: AdminClientProps) {
           {activeTab === 'blog' && <BlogManager />}
           {activeTab === 'media' && <MediaLibrary />}
           {activeTab === 'enquiries' && <EnquiriesViewer />}
+          {activeTab === 'invoices' && <InvoiceGenerator />}
         </div>
       </div>
     </main>

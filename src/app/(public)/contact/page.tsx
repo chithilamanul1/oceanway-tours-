@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 };
 
 const details = [
-  { icon: Mail, label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}` },
+  { icon: Mail, label: 'Primary Email', value: contactInfo.email, href: `mailto:${contactInfo.email}` },
+  { icon: Mail, label: 'Inquiries & Bookings', value: contactInfo.secondaryEmail, href: `mailto:${contactInfo.secondaryEmail}` },
   { icon: Phone, label: 'Phone', value: contactInfo.phone, href: `tel:${contactInfo.phone.replace(/\s/g, '')}` },
   { icon: MapPin, label: 'Office', value: contactInfo.address },
   { icon: Clock, label: 'Support', value: contactInfo.hours },

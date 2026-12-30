@@ -104,8 +104,11 @@ export default function SiteFooter() {
                 <a href={`tel:${contactInfo.phone.split('/')[0].trim()}`} className="hover:text-white transition-colors">{contactInfo.phone}</a>
               </li>
               <li className="flex gap-3 text-mist/80">
-                <Mail size={20} className="text-brand shrink-0" />
-                <a href={`mailto:${contactInfo.email}`} className="hover:text-white transition-colors">{contactInfo.email}</a>
+                <Mail size={20} className="text-brand shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-0.5">
+                  <a href={`mailto:${contactInfo.email}`} className="hover:text-white transition-colors">{contactInfo.email}</a>
+                  <a href={`mailto:${contactInfo.secondaryEmail}`} className="hover:text-white transition-colors text-xs text-mist/70">{contactInfo.secondaryEmail}</a>
+                </div>
               </li>
               <li className="flex gap-3 text-mist/80 items-center">
                 <span className="w-5 h-5 flex items-center justify-center shrink-0 text-brand">
@@ -136,6 +139,7 @@ export default function SiteFooter() {
             <LanguageSelector variant="topbar" />
             <Link href="/privacy" className="text-mist/60 hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="text-mist/60 hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/invoice" className="text-mist/60 hover:text-white transition-colors">Invoice Tool</Link>
             <Link href="/admin" className="text-mist/60 hover:text-white transition-colors">Admin Login</Link>
           </div>
         </div>

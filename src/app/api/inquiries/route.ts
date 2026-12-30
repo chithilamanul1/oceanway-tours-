@@ -60,7 +60,7 @@ export async function POST(request: Request) {
 
         await resend.emails.send({
           from: 'bookings@updates.oceanwaytours.com',
-          to: 'hello@oceanwaytours.com',
+          to: ['hello@oceanwaytours.com', 'oceanwaytours4@gmail.com'],
           replyTo: body.email,
           subject: `✈️ New Booking Inquiry from ${body.name} — OceanWay Tours`,
         html: `<!DOCTYPE html>

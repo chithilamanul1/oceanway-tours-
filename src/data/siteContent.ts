@@ -1,5 +1,7 @@
 export const contactInfo = {
   email: 'hello@oceanwaytours.com',
+  secondaryEmail: 'oceanwaytours4@gmail.com',
+  emails: ['hello@oceanwaytours.com', 'oceanwaytours4@gmail.com'],
   phone: '+94 76 363 4022 / +966 53 781 3155',
   whatsapp: '94763634022',
   address: 'Oceanway Tours (Pvt) Ltd, Negombo, Sri Lanka',
