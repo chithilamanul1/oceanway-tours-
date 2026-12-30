@@ -25,6 +25,13 @@ export async function GET() {
       (i: any) => !/bahrain|saudi/i.test(`${i.id || ''} ${i.destinationName || ''}`)
     );
 
+    const orderMap = new Map(extraItineraries.map((item: any, idx: number) => [item.id, idx]));
+    merged.sort((a: any, b: any) => {
+      const orderA = orderMap.has(a.id) ? (orderMap.get(a.id) as number) : 999;
+      const orderB = orderMap.has(b.id) ? (orderMap.get(b.id) as number) : 999;
+      return orderA - orderB;
+    });
+
     return NextResponse.json(merged.length > 0 ? merged : extraItineraries);
   } catch (err: any) {
     console.error('Error in GET /api/itineraries:', err);

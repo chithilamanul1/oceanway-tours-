@@ -56,6 +56,14 @@ export default async function Home() {
     itineraries = extra;
   }
 
+  // Preserve curated catalog order with featured packages (Rails, Wildlife & Coast) at the top
+  const orderMap = new Map(extra.map((item: any, idx: number) => [item.id, idx]));
+  itineraries.sort((a: any, b: any) => {
+    const orderA = orderMap.has(a.id) ? (orderMap.get(a.id) as number) : 999;
+    const orderB = orderMap.has(b.id) ? (orderMap.get(b.id) as number) : 999;
+    return orderA - orderB;
+  });
+
   if (destinations.length === 0) {
     destinations = destinationsSeed as any;
   }
