@@ -6,7 +6,7 @@ import LanguageSelector from '@/components/i18n/LanguageSelector';
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-forest text-mist pt-16 pb-8 w-full max-w-full overflow-hidden">
+    <footer className="bg-forest text-mist pt-16 pb-8 w-full max-w-full overflow-hidden print:hidden">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand Col */}
