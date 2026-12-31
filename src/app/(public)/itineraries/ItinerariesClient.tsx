@@ -44,18 +44,23 @@ export function ItinerariesClient({ itineraries, destinations }: Props) {
       <div className="mx-auto max-w-7xl">
         {/* Region filter */}
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by region">
-          {(['All', ...destinationTags] as Array<'All' | DestinationTag>).map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setRegionFilter(item)}
-              className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
-                regionFilter === item ? 'bg-ink text-white' : 'bg-mist text-ink hover:bg-brand-light'
-              }`}
-            >
-              {item}
-            </button>
-          ))}
+          {(['All', ...destinationTags] as Array<'All' | DestinationTag>).map((item) => {
+            const count = item === 'All' 
+              ? itineraries.length 
+              : itineraries.filter((i) => i.destinationName === item || destinations.filter((d) => d.tag === item).some((d) => d.id === i.destinationId)).length;
+            return (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setRegionFilter(item)}
+                className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
+                  regionFilter === item ? 'bg-ink text-white' : 'bg-mist text-ink hover:bg-brand-light'
+                }`}
+              >
+                {item} {count > 0 ? `(${count})` : ''}
+              </button>
+            );
+          })}
         </div>
 
         {/* Tier filter */}
@@ -103,8 +108,33 @@ export function ItinerariesClient({ itineraries, destinations }: Props) {
         ) : (
           <div className="mt-10">
             <EmptyState
-              title="No packages here yet"
-              message="Contact our team and we will build a tailor-made package for this region."
+              title={regionFilter !== 'All' ? `Curated ${regionFilter} Packages In Preparation` : 'No packages match these filters'}
+              message={
+                regionFilter !== 'All'
+                  ? `Our travel specialists are currently finalizing our official itineraries for ${regionFilter}. In the meantime, our private chauffeur and concierge team creates fully bespoke, tailor-made tours for any destination!`
+                  : 'Try clearing your filter selection to browse all of our available handcrafted itineraries.'
+              }
+              action={
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRegionFilter('All');
+                      setTierFilter('All');
+                      setThemeFilter('All');
+                    }}
+                    className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-forest"
+                  >
+                    View All Available Packages ({itineraries.length})
+                  </button>
+                  <a
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full border border-forest px-6 py-2.5 text-xs font-semibold text-forest transition-colors hover:bg-forest hover:text-white"
+                  >
+                    Request Custom Quote
+                  </a>
+                </div>
+              }
             />
           </div>
         )}

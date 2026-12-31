@@ -119,8 +119,8 @@ export default async function Home() {
             </div>
           </ScrollReveal>
           <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-            {itineraries.slice(0, 4).map((itinerary, i) => (
-              <ScrollReveal key={itinerary.id} delay={0.1 * i} direction="up" className="w-full">
+            {itineraries.map((itinerary, i) => (
+              <ScrollReveal key={itinerary.id} delay={0.05 * (i % 4)} direction="up" className="w-full">
                 <ItineraryCard itinerary={itinerary} />
               </ScrollReveal>
             ))}
